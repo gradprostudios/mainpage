@@ -459,7 +459,7 @@
     add($$('.stat'), null, 0.1);
     add($$('.feature'), null, 0.12);
     add($$('.price-card'), null, 0.12);
-    add($$('.addon-group, .price-note, .pricing-actions'), null, 0.1);
+    add($$('.price-scope, .price-note, .pricing-actions'), null, 0.1);
     add($$('.fw-stage'), 'rv-zoom', 0);
     add($$('.fw-panel'), 'rv-right', 0);
     add($$('.schools > div'), 'rv-left', 0);
