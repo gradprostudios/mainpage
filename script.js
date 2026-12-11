@@ -268,7 +268,8 @@
         const f = fwFrames[current];
         const fx = f.offsetLeft, fy = f.offsetTop, fw = f.offsetWidth, fh = f.offsetHeight;
         // Desktop: the details card sits over the right side of the room, so the frame is centred in the
-        // space left of it (a frame at the far right of the wall may still sit partly under the card).
+        // space left of it. A frame too far right to fit there (Ruby on a laptop screen) gets the card on
+        // the left side instead and is centred in the space right of it.
         const panel = document.querySelector('.fw-panel');
         const desk = window.matchMedia('(min-width:1001px)').matches;
         const sr = fwStage.getBoundingClientRect(), wall = fwStage.parentElement;
@@ -280,10 +281,17 @@
           const k0 = kk, t0 = t;
           const clear = () => t + kk * fx >= x0 + 12 && t + kk * (fx + fw) <= x0 + Wv - 12;
           for (let n = 0; desk && n < 12 && !clear() && kk > 1; n++) { kk = Math.max(1, kk * 0.94); t = clamp(x0 + Wv / 2 - kk * (fx + fw / 2), Ws - kk * Wr, 0); }
-          return clear() ? { kk, t } : { kk: k0, t: t0 }; // can't clear it: keep the normal close-up
+          return clear() ? { kk, t, ok: true } : { kk: k0, t: t0, ok: false }; // can't clear it: the normal close-up
         };
         const sideR = desk ? clamp(sr.right - (wallRight - 72 - pw) + 24, 0, Ws / 2) : 0;
-        const r = fit(0, Ws - sideR);
+        let r = fit(0, Ws - sideR), left = false;
+        if (desk && !r.ok) {
+          const wallLeft = wall.getBoundingClientRect().left + parseFloat(getComputedStyle(wall).paddingLeft);
+          const sideL = clamp(wallLeft + 72 + pw - sr.left + 24, 0, Ws / 2);
+          const l = fit(sideL, Ws - sideL);
+          if (l.ok) { r = l; left = true; }
+        }
+        panel.classList.toggle('is-left', left);
         k = r.kk; tx = r.t;
         ty = clamp(Hs * 0.5 - k * (fy + fh / 2), Hs - k * Hr, 0);
       }

@@ -531,6 +531,9 @@ button{font:inherit}
   opacity:0;translate:16px 0;pointer-events:none;transition:opacity .4s .5s,translate .4s .5s}
  .frame-wall:has(.fw-stage.is-zoomed) .fw-panel{opacity:1;translate:0 0;pointer-events:auto}
  :root[data-theme="light"] .fw-panel{background:rgba(255,255,255,.9)}
+ /* A frame too far right to fit beside the card (see camera() in script.js): the card moves to the left */
+ .fw-panel.is-left{justify-self:start;margin:0 0 0 72px;translate:-16px 0}
+ .frame-wall:has(.fw-stage.is-zoomed) .fw-panel.is-left{translate:0 0}
 }
 :root{--fw-side-w:clamp(280px,24vw,340px)}
  .fw-stage{max-width:calc((100vh - 140px) * 1672 / 941)} /* as wide as possible while the whole room still fits on screen */
