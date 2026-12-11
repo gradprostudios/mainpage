@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal/admin.html
+
+Sitemap: https://www.gradprostudios.com/sitemap.xml

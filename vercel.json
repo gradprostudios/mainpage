@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mainpage-rust.vercel.app"
+        }
+      ],
+      "destination": "https://www.gradprostudios.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/login",
@@ -19,6 +32,26 @@
     {
       "source": "/portal/:path*",
       "destination": "https://register.gradprostudios.com/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(admin|dashboard)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/portal/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
