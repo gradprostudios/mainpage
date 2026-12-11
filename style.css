@@ -1,31 +1,40 @@
 /* ===== 1. VARIABLES & BASE ===== */
+/* Dark mode palette (Dec 2026):
+   main bg #0D0D0F · secondary #151517 · card/input #1E1E21 · borders #303034
+   brand red #B82025 · hover red #D32F36 · text #F5F5F5 · secondary text #A3A3A3 */
 :root{
     color-scheme:dark;
-    --bg:#050505;
-    --panel:#0d0d0d;
-    --gold:#b22222;
-    --text:#fff;
-    --muted:#b8bec9;
-    --line:rgba(255,255,255,.13);
-    --line-soft:rgba(255,255,255,.07);
-    --nav-link:#d7d7d7;--faint:#777;
-    --header-bg:rgba(5,5,5,.92);
-    --menu-bg:rgba(7,7,7,.98);
-    --card-bg:#191919;
-    --card-border:rgba(255,255,255,.12);
-    --ctrl-line:#393939;
-    --toggle-bg:#101010;
-    --arrow-bg:rgba(5,5,5,.82);
-    --dot:#555;--cta-text:#fff;
-    --glow:rgba(178,34,34,.22);
+    --bg:#0D0D0F;
+    --panel:#151517;
+    --gold:#B82025;
+    --gold-hover:#D32F36; --cta-hover:#D32F36;
+    --text:#F5F5F5;
+    --muted:#A3A3A3;
+    --line:#303034;
+    --line-soft:rgba(48,48,52,.55);
+    --nav-link:#A3A3A3;--faint:#A3A3A3;
+    --header-bg:rgba(13,13,15,.92);
+    --menu-bg:rgba(21,21,23,.98);
+    --card-bg:#1E1E21;
+    --card-border:#303034;
+    --ctrl-line:#303034;
+    --toggle-bg:#151517;
+    --arrow-bg:rgba(13,13,15,.82);
+    --dot:#303034;--cta-text:#F5F5F5;
+    --glow:rgba(184,32,37,.22);
+    --cta-shadow:rgba(184,32,37,.35);
     --shadow:rgba(0,0,0,.45);
     --shadow-soft:rgba(0,0,0,.53);
     --content:1860px;
-    --red-text:#e5484d /* readable red for small text on dark */
+    --red-text:#e5484d /* readable red for small text on dark (#B82025 is too dark for small text here) */
 }
 
 :root[data-theme="light"]{
     color-scheme:light;
+    --gold:#b22222;
+    --gold-hover:#b22222; --cta-hover:#cf2e2e;
+    --cta-text:#fff;
+    --cta-shadow:rgba(178,34,34,.35);
     --red-text:#b22222;
     --bg:#f6f4f1;
     --panel:#fff;
@@ -134,7 +143,7 @@ button{font:inherit}
 
 /* ===== 2b. THEME TOGGLE (button is created by script.js) ===== */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;padding:0;border:1px solid var(--ctrl-line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:border-color .2s,color .2s}
-.theme-toggle:hover{border-color:var(--gold);color:var(--red-text)}
+.theme-toggle:hover{border-color:var(--gold-hover);color:var(--red-text)}
 .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle .icon-moon{display:none}
@@ -152,9 +161,9 @@ button{font:inherit}
 
 /* ===== 4. BUTTONS (CTA) ===== */
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--cta-text);border:1px solid var(--gold);border-radius:999px;padding:15px 28px;font-weight:700;font-size:13px;transition:transform .22s,box-shadow .22s,background .22s}
-.cta:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(178,34,34,.35);background:#cf2e2e}
+.cta:hover{transform:translateY(-3px);box-shadow:0 8px 28px var(--cta-shadow);background:var(--cta-hover);border-color:var(--cta-hover)}
 .cta-outline{background:transparent;color:var(--red-text);flex-shrink:0}
-.cta-outline:hover{background:var(--gold);color:var(--cta-text)}
+.cta-outline:hover{background:var(--gold-hover);color:var(--cta-text)}
 
 /* ===== 5. GALLERY (base) ===== */
 .gallery-wrap{min-width:0;position:relative}
@@ -267,7 +276,7 @@ button{font:inherit}
 .carousel-arrow{position:absolute;z-index:200;top:50%;transform:translateY(-50%);width:38px;height:38px;background:var(--arrow-bg);box-shadow:0 4px 18px var(--shadow);font-size:17px}
 .carousel-prev{left:5px}
 .carousel-next{right:5px}
-.carousel-arrow:hover{background:var(--gold);color:var(--cta-text);border-color:var(--gold)}
+.carousel-arrow:hover{background:var(--gold-hover);color:var(--cta-text);border-color:var(--gold-hover)}
 .carousel-pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 14px}
 .carousel-dot{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:var(--dot);cursor:pointer;transition:width .25s,background .25s,box-shadow .25s}
 .carousel-dot:hover{background:#fdfdfd}
@@ -278,6 +287,8 @@ button{font:inherit}
 .carousel-dot::after{content:"";position:absolute;inset:-9px -3px}
 .gallery-controls{gap:12px}
 .carousel-count{white-space:nowrap;color:var(--red-text)!important;font-variant-numeric:tabular-nums}
+/* Dark mode: no shadow on the carousel photos / arrows (light mode keeps them) */
+:root:not([data-theme="light"]) .portrait,:root:not([data-theme="light"]) .carousel-arrow{box-shadow:none}
 
 /* ===== 11. CAROUSEL RESPONSIVE ===== */
 @media(max-width:1100px){
@@ -376,7 +387,7 @@ button{font:inherit}
 /* ===== PHASE 4: STUDENT LOGIN, FOR SCHOOLS ===== */
 .header-inner .nav{order:2;margin-left:auto}
 .login-btn{order:3;flex-shrink:0;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--red-text);font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
-.login-btn:hover{background:var(--gold);color:var(--cta-text)}
+.login-btn:hover{background:var(--gold-hover);color:var(--cta-text)}
 .login-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .menu-toggle{order:4}
 .schools{max-width:var(--content);margin:0 auto;padding:80px 5.4% 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
@@ -468,7 +479,7 @@ button{font:inherit}
 .fw-back{position:absolute;top:12px;left:12px;padding:10px 14px;border-radius:999px;border:0;font-size:13px;font-weight:600}
 .fw-nav{position:absolute;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;font-size:26px;line-height:1;padding:0 0 3px}
 .fw-nav--prev{left:12px}.fw-nav--next{right:12px}
-.fw-back:hover,.fw-nav:hover,.fw-back:focus-visible,.fw-nav:focus-visible{background:var(--gold)}
+.fw-back:hover,.fw-nav:hover,.fw-back:focus-visible,.fw-nav:focus-visible{background:var(--gold-hover)}
 .fw-label{position:absolute;left:50%;bottom:12px;translate:-50% 0;margin:0;padding:6px 14px;border-radius:14px;text-align:center;white-space:nowrap}
 .fw-label small{display:block;font-size:11px;letter-spacing:.16em;color:#ff8a8d;font-weight:700}
 .fw-label strong{font:600 14px/1.3 Poppins,Inter,sans-serif}
@@ -511,12 +522,19 @@ button{font:inherit}
  .fw-chips{grid-template-columns:repeat(2,1fr)}
  .fw-info .cta{align-self:stretch;justify-content:center}
 }
-/* Desktop: room on the left, frame info + frame buttons in a column on the right */
+/* Desktop: the room uses the full width; when a frame is zoomed its details float in a card on the right of the room */
 @media(min-width:1001px){
- .frame-wall{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px);column-gap:40px;align-items:start}
- .frame-wall>.eyebrow,.frame-wall>.section-title{grid-column:1/-1}
- .fw-stage,.fw-panel{max-width:none}
- .fw-panel{grid-template-columns:1fr;gap:26px;margin-top:0;position:sticky;top:100px}
+ .frame-wall{display:grid;grid-template-columns:minmax(0,1fr)}
+ .fw-stage{grid-area:3/1;max-width:calc((100vh - 140px) * 1672 / 941)} /* as wide as possible while the whole room still fits on screen */
+ .fw-panel{grid-area:3/1;justify-self:end;align-self:center;z-index:7;width:var(--fw-side-w);max-width:none;margin:0 72px 0 0;
+  display:block;padding:24px 22px;border-radius:16px;background:rgba(13,13,15,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;translate:16px 0;pointer-events:none;transition:opacity .4s .5s,translate .4s .5s}
+ .frame-wall:has(.fw-stage.is-zoomed) .fw-panel{opacity:1;translate:0 0;pointer-events:auto}
+ :root[data-theme="light"] .fw-panel{background:rgba(255,255,255,.9)}
+}
+:root{--fw-side-w:clamp(280px,24vw,340px)}
+ .fw-stage{max-width:calc((100vh - 140px) * 1672 / 941)} /* as wide as possible while the whole room still fits on screen */
+ .fw-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px}
  /* frame buttons: one per row, picture on the left, name on one line */
  .fw-chips{grid-template-columns:1fr;gap:8px}
  .fw-chip{gap:12px;padding:8px 14px;min-height:52px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -627,7 +645,7 @@ button{font:inherit}
 .lm-brand span{padding-left:16px;border-left:1px solid var(--line);color:var(--red-text);font:700 12px/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .lm-body h2{margin:0;font:700 clamp(24px,2.6vw,30px)/1.15 Poppins,Inter,sans-serif;letter-spacing:-.03em}
 .lm-sub{margin:8px 0 28px;color:var(--muted);font-size:14px}
-.lm-google{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 18px;border:1.5px solid var(--gold);border-radius:999px;background: #b22222;color: #fff;font:600 15px/1 Inter,Arial,sans-serif;text-decoration:none;transition:background .2s,box-shadow .2s,transform .2s}
+.lm-google{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 18px;border:1.5px solid var(--gold);border-radius:999px;background:var(--gold);color:#fff;font:600 15px/1 Inter,Arial,sans-serif;text-decoration:none;transition:background .2s,box-shadow .2s,transform .2s}
 /*.lm-google:hover{background:var(--line-soft);box-shadow:0 8px 22px var(--glow);transform:translateY(-1px)} */
 .lm-google:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .lm-google svg{width:22px;height:22px;flex-shrink:0}

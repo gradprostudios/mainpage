@@ -212,16 +212,7 @@
     let panX = null;    // sideways slide when the room is wider than the box
     let startX = null, startY = 0, lastX = 0, lastY = 0, startPan = 0, moved = false;
 
-    const chips = fwFrames.map((frame, i) => {
-      const chip = document.createElement('button');
-      chip.type = 'button'; chip.className = 'fw-chip';
-      const img = document.createElement('img');
-      img.src = frame.querySelector('img').getAttribute('src'); img.alt = ''; img.loading = 'lazy';
-      chip.append(img, frame.dataset.name);
-      chip.addEventListener('click', () => zoomTo(i));
-      byId('fw-chips')?.append(chip);
-      return chip;
-    });
+    const chips = []; // frame picker buttons removed; frames are picked on the wall
 
     // Room-sized things: shadow/glow scale (em) and the wall light lined up on each frame.
     function sizeRoomParts() {
@@ -276,8 +267,24 @@
       } else {
         const f = fwFrames[current];
         const fx = f.offsetLeft, fy = f.offsetTop, fw = f.offsetWidth, fh = f.offsetHeight;
-        k = Math.min(Ws * 0.9 / fw, Hs * 0.78 / fh); // close-up: only a little wall left around the frame
-        tx = clamp(Ws / 2 - k * (fx + fw / 2), Ws - k * Wr, 0);
+        // Desktop: the details card sits over the right side of the room, so the frame is centred in the
+        // space left of it (a frame at the far right of the wall may still sit partly under the card).
+        const panel = document.querySelector('.fw-panel');
+        const desk = window.matchMedia('(min-width:1001px)').matches;
+        const sr = fwStage.getBoundingClientRect(), wall = fwStage.parentElement;
+        const wallRight = wall.getBoundingClientRect().right - parseFloat(getComputedStyle(wall).paddingRight);
+        const pw = panel.offsetWidth;
+        const fit = (x0, Wv) => {
+          let kk = Math.min(Wv * 0.9 / fw, Hs * 0.78 / fh); // close-up: only a little wall left around the frame
+          let t = clamp(x0 + Wv / 2 - kk * (fx + fw / 2), Ws - kk * Wr, 0);
+          const k0 = kk, t0 = t;
+          const clear = () => t + kk * fx >= x0 + 12 && t + kk * (fx + fw) <= x0 + Wv - 12;
+          for (let n = 0; desk && n < 12 && !clear() && kk > 1; n++) { kk = Math.max(1, kk * 0.94); t = clamp(x0 + Wv / 2 - kk * (fx + fw / 2), Ws - kk * Wr, 0); }
+          return clear() ? { kk, t } : { kk: k0, t: t0 }; // can't clear it: keep the normal close-up
+        };
+        const sideR = desk ? clamp(sr.right - (wallRight - 72 - pw) + 24, 0, Ws / 2) : 0;
+        const r = fit(0, Ws - sideR);
+        k = r.kk; tx = r.t;
         ty = clamp(Hs * 0.5 - k * (fy + fh / 2), Hs - k * Hr, 0);
       }
       fwRoom.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
@@ -294,7 +301,7 @@
         f.tabIndex = zoomed ? -1 : 0;
       });
       chips.forEach((c, i) => c.setAttribute('aria-current', String(i === current)));
-      byId('fw-wall-text').hidden = zoomed;
+      const wallText = byId('fw-wall-text'); if (wallText) wallText.hidden = zoomed;
       byId('fw-detail').hidden = !zoomed;
       byId('fw-meta').hidden = !zoomed;
       if (zoomed) {
@@ -461,7 +468,6 @@
     add($$('.price-card'), null, 0.12);
     add($$('.price-scope, .price-note, .pricing-actions'), null, 0.1);
     add($$('.fw-stage'), 'rv-zoom', 0);
-    add($$('.fw-panel'), 'rv-right', 0);
     add($$('.schools > div'), 'rv-left', 0);
     add($$('.schools > .cta'), 'rv-right', 0);
     add($$('.testimonial'), i => (i % 3 === 0 ? 'rv-left' : i % 3 === 2 ? 'rv-right' : 'rv-zoom'), 0.1);
