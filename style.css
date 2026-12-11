@@ -59,7 +59,10 @@
 *{box-sizing:border-box}
 html{
     scroll-behavior:smooth;
-    scroll-padding-top:90px
+    scroll-padding-top:90px;
+    /* Slide-in animations (.rv-right) start off the right edge; clip them so phones don't get a wider page.
+       clip (not hidden) so the page doesn't become its own scroll box. */
+    overflow-x:clip
 }
 
 body{
